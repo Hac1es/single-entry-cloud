@@ -1,0 +1,23 @@
+---
+- hosts: localhost
+  gather_facts: false
+  vars:
+    supported_platforms: ["aws", "openstack"]
+    supported_flavors: ["small", "medium", "large"]
+  tasks:
+    - name: Validate input variables
+      ansible.builtin.assert:
+        that:
+          - platform is defined
+          - flavor is defined
+          - platform in supported_platforms
+          - flavor in supported_flavors
+        fail_msg: "Provide platform=aws|openstack and flavor=small|medium|large"
+
+    - name: Include AWS tasks
+      ansible.builtin.include_tasks: roles/ec2.yml
+      when: platform == "aws"
+
+    - name: Include OpenStack tasks
+      ansible.builtin.include_tasks: roles/nova.yml
+      when: platform == "openstack"

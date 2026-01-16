@@ -1,0 +1,10 @@
+- name: Create server
+  openstack.cloud.server:
+    state: present
+    name: "tung_ec2_instance"
+    image: "{{ openstack.image }}"
+    flavor: "{{ openstack.flavors[flavor] }}"
+    network: "{{ openstack.network }}"
+    key_name: "{{ openstack.key_name }}"
+    security_groups: "{{ openstack.security_groups }}"
+    verify: false

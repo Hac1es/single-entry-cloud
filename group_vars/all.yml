@@ -1,0 +1,21 @@
+aws:
+  region: "ap-southeast-1"
+  key_name: "cloud_key"
+  security_groups:
+    - "default"
+  image_id: "ami-00d8fc944fb171e29" # Ubuntu Server 24.04 LTS (HVM), SSD Volume Type
+  flavors:
+    small: "t3.micro"
+    medium: "t3.medium"
+    large: "t3.large"
+
+openstack:
+  network: "6340e54a-2399-4848-a6f8-914f436c50c1" #private-net
+  image: "Ubuntu 24.04 LTS"
+  security_groups:
+    - "allow-ssh-ping"
+  flavors:
+    small: m1.small
+    medium: m1.medium
+    large: m1.large
+  key_name: "sshkey-ecc"

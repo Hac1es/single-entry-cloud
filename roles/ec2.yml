@@ -1,0 +1,8 @@
+- name: Launch EC2
+  amazon.aws.ec2_instance:
+    name: "tung_ec2_instance"
+    key_name: "{{ aws.key_name }}"
+    instance_type: "{{ aws.flavors[flavor] }}"
+    image_id: "{{ aws.image_id }}"
+    security_groups: "{{ aws.security_groups }}"
+    wait: true
