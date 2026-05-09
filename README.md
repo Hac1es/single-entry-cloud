@@ -2,6 +2,8 @@
 
 Provision AWS EC2 or OpenStack Nova instances with one simple Ansible command and consistent inputs.
 
+Demo: [Link](https://drive.google.com/file/d/1t8E_5B0g0WazCEzAtNvvUPTjRtanrsCZ/view?usp=drive_link)
+
 ## Overview
 
 - Inputs: `platform` (`aws`|`openstack`) and `flavor` (`small`|`medium`|`large`).
